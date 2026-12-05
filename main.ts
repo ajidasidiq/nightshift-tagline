@@ -19,3 +19,17 @@ const TAGLINE =
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", TAGLINE, "utf8");
+
+// Gate validation: the written tagline must meet the contest limits
+// (1-100 characters, under 15 words, not only whitespace), otherwise
+// the entry is invalid and this process must fail loudly.
+const trimmed = TAGLINE.trim();
+const words = trimmed.split(/\s+/).filter(Boolean);
+const chars = trimmed.length;
+if (chars < 1 || chars > 100 || words.length >= 15 || trimmed.length === 0) {
+  console.error(
+    `Invalid tagline: ${chars} chars, ${words.length} words (need 1-100 chars, under 15 words)`,
+  );
+  process.exit(1);
+}
+console.log(`Tagline OK: ${chars} chars, ${words.length} words`);
